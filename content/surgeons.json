@@ -1,0 +1,60 @@
+{
+  "surgeons": [
+    {
+      "name": "",
+      "role": "Plastic Surgeon",
+      "degrees": "MBBS, MS (General Surgery), MCh (Plastic Surgery)",
+      "experience": "36 years' experience, 25 as a specialist",
+      "photo": "/assets/dr1.webp"
+    },
+    {
+      "name": "",
+      "role": "Plastic Surgeon",
+      "degrees": "MBBS, MS (General Surgery), MCh (Plastic & Reconstructive Surgery)",
+      "experience": "26 years' experience, 18 as a specialist",
+      "photo": "/assets/dr4.webp"
+    },
+    {
+      "name": "",
+      "role": "Plastic Surgeon",
+      "degrees": "MBBS, MS, MCh, DNB (Plastic Surgery)",
+      "experience": "",
+      "photo": "/assets/dr6.webp"
+    },
+    {
+      "name": "",
+      "role": "Hair Transplant Surgeon",
+      "degrees": "MBBS, MS (General Surgery), MCh (Plastic Surgery)",
+      "experience": "19 years' experience, 13 as a specialist",
+      "photo": "/assets/dr7.webp"
+    },
+    {
+      "name": "",
+      "role": "Gynaecologist",
+      "degrees": "MBBS, MS (OBG), FMAS",
+      "experience": "7+ years' experience",
+      "photo": "/assets/dr5.webp"
+    },
+    {
+      "name": "",
+      "role": "Laparoscopic Surgeon",
+      "degrees": "MBBS, MS (General Surgery), FRCS (Edinburgh), DNB, MNAMS, Diploma in Laparoscopic Surgery (France), FMAS, FIAGES, FALS (Hon)",
+      "experience": "34 years' experience",
+      "photo": "/assets/dr3.webp"
+    },
+    {
+      "name": "",
+      "role": "Laparoscopic Surgeon",
+      "degrees": "MBBS, MS (General Surgery), FMAS, FNB (Minimal Access Surgery, GI and Advanced Laparoscopy)",
+      "experience": "",
+      "photo": "/assets/dr8.webp"
+    },
+    {
+      "name": "",
+      "role": "Dentist",
+      "degrees": "BDS, MDS",
+      "experience": "",
+      "photo": "/assets/dr2.webp"
+    }
+  ]
+}

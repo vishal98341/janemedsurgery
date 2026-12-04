@@ -1,0 +1,14 @@
+{
+  "name": "janemed-website",
+  "private": true,
+  "description": "JaneMED Surgical India website: static pages with SEO, blog and /admin editor",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx --yes serve@14.2.4 dist"
+  },
+  "dependencies": {
+    "js-yaml": "5.5.0",
+    "marked": "18.1.3"
+  },
+  "engines": { "node": ">=20" }
+}

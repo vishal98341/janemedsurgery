@@ -1,0 +1,214 @@
+{
+  "photos": [
+    {
+      "image": "/assets/hero-ffs.webp",
+      "caption": "Pre-operative markings for facial feminisation surgery",
+      "category": "Procedures"
+    },
+    {
+      "image": "/assets/g-care2.webp",
+      "caption": "Welcoming a patient at Mumbai airport",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care3.webp",
+      "caption": "A patient with her JaneMED coordinator",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/theatre-crop.webp",
+      "caption": "Surgical team in the operating theatre",
+      "category": "Procedures"
+    },
+    {
+      "image": "/assets/g-care12.webp",
+      "caption": "Patient and coordinator, all smiles",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care11.webp",
+      "caption": "A patient with the hospital nursing team",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care5.webp",
+      "caption": "Breast implant consultation",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/hair-team.webp",
+      "caption": "Hair transplant in progress",
+      "category": "Procedures"
+    },
+    {
+      "image": "/assets/g-care1.webp",
+      "caption": "Recovery care in a patient's room",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/hero-recovery.webp",
+      "caption": "Recovering after jejunum vaginoplasty",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care4.webp",
+      "caption": "Pre-operative facial assessment",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care8.webp",
+      "caption": "Inpatient care after surgery",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care13.webp",
+      "caption": "Planning a treatment with the surgeon",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care9.webp",
+      "caption": "Consultation with the surgeon",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care6.webp",
+      "caption": "Comfort care during recovery",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care7.webp",
+      "caption": "Pre-operative blood tests",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-care10.webp",
+      "caption": "Diagnostic scan before surgery",
+      "category": "Patient care"
+    },
+    {
+      "image": "/assets/g-team1.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team2.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team3.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team4.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team5.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team6.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team7.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team8.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team9.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team10.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/g-team11.webp",
+      "caption": "JaneMED surgeon",
+      "category": "Our team"
+    },
+    {
+      "image": "/assets/ba-face.webp",
+      "caption": "Facial feminisation, before and after (shown with consent)",
+      "category": "Results"
+    },
+    {
+      "image": "/assets/ba-breast.webp",
+      "caption": "Breast augmentation, before and after (shown with consent)",
+      "category": "Results"
+    },
+    {
+      "image": "/assets/ba-tummy.webp",
+      "caption": "Extended tummy tuck, before and after (shown with consent)",
+      "category": "Results"
+    },
+    {
+      "image": "/assets/ad1.webp",
+      "caption": "Jejunum vaginoplasty, successfully performed at JaneMED for the first time in India",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad9.webp",
+      "caption": "Highly experienced PPV team",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad11.webp",
+      "caption": "Advanced cosmetic and facial surgeries",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad5.webp",
+      "caption": "360° liposuction",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad8.webp",
+      "caption": "Highly experienced board-certified surgeons",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad2.webp",
+      "caption": "Extended tummy tuck, before and after",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad3.webp",
+      "caption": "Breast augmentation, before and after",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad4.webp",
+      "caption": "Arm lift surgery, before and after",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad7.webp",
+      "caption": "Fat grafting",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad10.webp",
+      "caption": "Hair transplant and dental procedures",
+      "category": "Campaigns"
+    },
+    {
+      "image": "/assets/ad6.webp",
+      "caption": "JaneMED patients and care team",
+      "category": "Campaigns"
+    }
+  ]
+}

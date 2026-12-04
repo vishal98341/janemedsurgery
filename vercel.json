@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/about-us.php", "destination": "/about/", "permanent": true },
+    { "source": "/services-surgeons.php", "destination": "/surgeons/", "permanent": true },
+    { "source": "/surgeries.php", "destination": "/", "permanent": true },
+    { "source": "/hospital.php", "destination": "/hospitals/", "permanent": true },
+    { "source": "/accomodations.php", "destination": "/travel-and-accommodation/", "permanent": true },
+    { "source": "/testimonials.php", "destination": "/testimonials/", "permanent": true },
+    { "source": "/contact.php", "destination": "/contact/", "permanent": true },
+    { "source": "/gallery.php", "destination": "/gallery/", "permanent": true },
+    { "source": "/resources", "destination": "/blog/", "permanent": true },
+    { "source": "/:page.php", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

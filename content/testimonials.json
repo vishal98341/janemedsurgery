@@ -1,0 +1,40 @@
+{
+  "testimonials": [
+    {
+      "name": "Sugar Swan",
+      "country": "",
+      "photo": "/assets/t4.webp",
+      "quote": "My surgeries went exceptionally well, thanks to one of the best teams of surgeons. My recovery was also handled with great care at JaneMED. The people of India were incredibly kind and welcoming."
+    },
+    {
+      "name": "Anne Morie",
+      "country": "",
+      "photo": "/assets/t3.webp",
+      "quote": "My procedure went smoothly from day one (consultation) to the recovery. Very good teamwork, and I would recommend it to my friends and colleagues."
+    },
+    {
+      "name": "Karen B.",
+      "country": "",
+      "photo": "/assets/t6.webp",
+      "quote": "Food, transportation, medication, in fact everything was taken care of. It was more than I expected. Truly amazing. Looking forward to seeing you next year."
+    },
+    {
+      "name": "Sarah",
+      "country": "",
+      "photo": "/assets/t5.webp",
+      "quote": "I would like to convey my heartfelt thank you to all of the JaneMED team, especially to the surgeon who gave me a new life. He was fantastic."
+    },
+    {
+      "name": "Denise Toureau",
+      "country": "",
+      "photo": "/assets/t2.webp",
+      "quote": "It was a great experience taking treatment under JaneMED Surgical India. Everyone in the health care team has been so wonderful."
+    },
+    {
+      "name": "Mckenzie Lockwood",
+      "country": "",
+      "photo": "/assets/t1.webp",
+      "quote": "To JaneMED Surgical, thanks for all the memories! You're the best."
+    }
+  ]
+}

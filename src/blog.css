@@ -1,0 +1,31 @@
+/* Blog */
+.posts{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.post-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);text-decoration:none;transition:border-color .2s,transform .2s;min-width:0}
+.post-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+.band.soft .post-card{border-color:transparent}
+.post-card .img{aspect-ratio:16/10;background:var(--brand-soft);overflow:hidden}
+.post-card .img img{width:100%;height:100%;object-fit:cover}
+.post-card .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post-card h3{font-size:1.3rem}
+.post-card p{font-size:.92rem;color:var(--muted)}
+.post-card .link{margin-top:auto}
+.post-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
+.post-meta .rev{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:600}
+.post-meta .rev svg{width:16px;height:16px}
+.post-cover{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;background:var(--brand-soft);max-width:100%}
+.post-cover img{width:100%;height:100%;object-fit:cover}
+.post-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.post-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.post-body{font-size:1.05rem;line-height:1.75}
+.post-body h2{font-size:clamp(1.5rem,4.2vw,1.95rem);margin-top:22px;color:var(--ink)}
+.post-body h3{margin-top:12px}
+.post-body ul,.post-body ol{padding-left:1.25em;margin:0;display:flex;flex-direction:column;gap:8px}
+.post-body li::marker{color:var(--accent)}
+.post-body a{color:var(--brand);font-weight:600}
+.post-body strong{color:var(--ink)}
+.post-body img{border-radius:var(--r-sm);margin:8px 0}
+.post-body blockquote{margin:0;padding:6px 0 6px 18px;border-left:3px solid var(--brand);font-family:var(--f-display);font-size:1.2rem;color:var(--ink)}
+.post-body .table-wrap table{min-width:560px}
+.post-body .note{font-size:.92rem;margin-top:12px}
+@media (min-width:640px){ .posts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1080px){ .posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px} .post-grid{grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start} .post-side{position:sticky;top:110px} }
