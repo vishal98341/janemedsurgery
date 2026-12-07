@@ -99,11 +99,30 @@ if(PAGE==="consult"){
 /* Video: click to play */
 document.addEventListener("click", e=>{ const v=e.target.closest(".vplay"); if(!v) return; const id=v.dataset.yt; v.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="JaneMED recovery apartment video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
 
+/* Cookie consent banner (only when Google Analytics is on) */
+const GA_ON = typeof window.gtag==="function";
+const getConsent=()=>{ try{ return localStorage.getItem("jm_consent"); }catch(_){ return null; } };
+function cookieBanner(){
+  if(!GA_ON || document.querySelector(".ck")) return;
+  const ck=document.createElement("div"); ck.className="ck"; ck.setAttribute("role","region"); ck.setAttribute("aria-label","Cookie choices");
+  ck.innerHTML=fixLinks(`<p><strong>Cookies</strong><br>With your permission, we use analytics cookies (Google Analytics) to see how visitors use this website. No advertising cookies. <a class="link" href="#privacy">Privacy policy</a></p><div class="ck-row"><button type="button" class="btn btn-ghost btn-sm" data-ck="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-ck="granted">Accept</button></div>`);
+  ck.addEventListener("click",e=>{ const b=e.target.closest("[data-ck]"); if(!b) return;
+    const v=b.dataset.ck; try{ localStorage.setItem("jm_consent",v); }catch(_){}
+    window.gtag("consent","update",{analytics_storage:v});
+    ck.remove(); document.dispatchEvent(new Event("jm:consent"));
+  });
+  document.body.appendChild(ck);
+}
+if(GA_ON && !getConsent()) cookieBanner();
+document.addEventListener("click",e=>{ if(e.target.closest(".ck-open")){ e.preventDefault(); cookieBanner(); } });
+
 /* Welcome pop-up: once per visit */
 (function(){
   let seen=false; try{ seen=sessionStorage.getItem("jm_pop")==="1"; }catch(_){}
   if(seen || PAGE==="consult") return;
-  setTimeout(()=>{
+  if(document.querySelector(".ck")){ document.addEventListener("jm:consent",()=>setTimeout(show,800),{once:true}); return; }
+  setTimeout(show, 1500);
+  function show(){
     if(document.querySelector(".lb") || !$("#chatPanel").hidden || !drawer.hidden) return;
     try{ sessionStorage.setItem("jm_pop","1"); }catch(_){}
     const w=waStatus();
@@ -119,7 +138,7 @@ document.addEventListener("click", e=>{ const v=e.target.closest(".vplay"); if(!
     pop.addEventListener("click",e=>{ if(e.target===pop || e.target.closest(".pop-x") || e.target.closest("[data-close]")) close(); });
     document.addEventListener("keydown",key);
     document.body.appendChild(pop); pop.querySelector(".pop-x").focus();
-  }, 1500);
+  }
 })();
 
 /* ================= ENQUIRY ASSISTANT ================= */

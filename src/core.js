@@ -842,6 +842,7 @@ ${pageHero({crumb:crumbs(["Legal","legal"],"Privacy policy"), eyebrow:"Legal", t
   <h2>What we collect</h2><p>When you contact us, we collect the details you choose to share, such as your name, email, phone or WhatsApp number, country, the procedure you are interested in, any medical conditions, and any medical reports or photos you send.</p>
   <h2>How we use it</h2><p>We use your information only to respond to your enquiry, arrange your consultation and coordinate your care. Medical files are shared only with the surgeons, dentists and hospitals involved in your treatment.</p>
   <h2>How long we keep it</h2><p>We keep your information only as long as we need it to provide your care and meet our legal obligations.</p>
+  <h2>Cookies and analytics</h2><p>With your permission, we use Google Analytics to understand how visitors use this website, such as which pages are viewed and which contact buttons are tapped. This sets cookies in your browser. We do not use advertising cookies. If you decline, no analytics cookies are set. You can change your choice at any time with the "Cookie settings" link at the bottom of every page.</p>
   <h2>Your choices</h2><p>You can ask us to see, correct or delete your information at any time by emailing ${EMAIL}.</p>
   <p class="small">Final wording to be reviewed by JaneMED's legal adviser.</p>
 </div></div></section>`;

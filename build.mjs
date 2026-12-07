@@ -163,7 +163,7 @@ ${key === "home" ? '<link rel="preload" as="image" href="/assets/hero-ffs.webp">
 <script defer src="/assets/data.js?v=${V}"></script>
 <script defer src="/assets/app.js?v=${V}"></script>
 ${VERCEL_ANALYTICS ? '<script defer src="/_vercel/insights/script.js"></script>\n' : ""}${GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var jmc;try{jmc=localStorage.getItem("jm_consent")}catch(e){}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:jmc==="granted"?"granted":"denied"});gtag("js",new Date());gtag("config","${GA_ID}");</script>
 ` : ""}</head>
 <body data-page="${key}">
 `;
