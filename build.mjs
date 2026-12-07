@@ -19,6 +19,7 @@ const SITE = (env.SITE_URL || "https://www.janemedsurgical.com").replace(/\/$/, 
 const GOOGLE_VERIFY = env.GOOGLE_SITE_VERIFICATION || "";         // Google Search Console "HTML tag" code
 const BING_VERIFY = env.BING_SITE_VERIFICATION || "";             // Bing Webmaster Tools meta code
 const VERCEL_ANALYTICS = env.VERCEL_ANALYTICS === "1";            // turn on after enabling Web Analytics in Vercel
+const GA_ID = /^G-[A-Z0-9]+$/i.test(env.GA_MEASUREMENT_ID || "") ? env.GA_MEASUREMENT_ID.toUpperCase() : ""; // Google Analytics 4 "Measurement ID" (G-XXXXXXX)
 const CMS_REPO = env.CMS_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "vishal98341/janemedsurgery");
 const CMS_BRANCH = env.CMS_BRANCH || "main";
 const DECAP_VERSION = "3.17.3";
@@ -161,7 +162,9 @@ ${GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${escHTML(GOOG
 ${key === "home" ? '<link rel="preload" as="image" href="/assets/hero-ffs.webp">\n' : ""}<script type="application/ld+json">${ld}</script>
 <script defer src="/assets/data.js?v=${V}"></script>
 <script defer src="/assets/app.js?v=${V}"></script>
-${VERCEL_ANALYTICS ? '<script defer src="/_vercel/insights/script.js"></script>\n' : ""}</head>
+${VERCEL_ANALYTICS ? '<script defer src="/_vercel/insights/script.js"></script>\n' : ""}${GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");</script>
+` : ""}</head>
 <body data-page="${key}">
 `;
   return C.fixLinks(head + layout.replace("{{MAIN}}", () => main) + "\n</body>\n</html>\n");

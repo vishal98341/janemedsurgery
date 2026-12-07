@@ -27,4 +27,4 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - Don't add patient names, surgeon names or countries that the client hasn't supplied.
 
 ## Env vars (Vercel)
-`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET` (CMS login), `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `VERCEL_ANALYTICS=1`, optional `SITE_URL`, `CMS_REPO`, `CMS_BRANCH`.
+`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET` (CMS login), `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `VERCEL_ANALYTICS=1`, `GA_MEASUREMENT_ID` (Google Analytics 4, `G-…`; WhatsApp/email/phone taps sent as `generate_lead`), optional `SITE_URL`, `CMS_REPO`, `CMS_BRANCH`.

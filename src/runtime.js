@@ -3,6 +3,14 @@
 (function(){
 const PAGE = document.body.dataset.page || "";
 
+/* Google Analytics: count WhatsApp / email / phone taps as leads (only runs when GA is switched on) */
+document.addEventListener("click", e=>{
+  const a=e.target.closest && e.target.closest("a[href]"); if(!a || typeof window.gtag!=="function") return;
+  const h=a.getAttribute("href")||"";
+  const method=/wa\.me|whatsapp/i.test(h)?"whatsapp":h.startsWith("mailto:")?"email":h.startsWith("tel:")?"phone":"";
+  if(method) window.gtag("event","generate_lead",{method, page:PAGE});
+});
+
 /* Old #links (from the earlier one-page site) go to the new page addresses */
 if(location.pathname==="/" && location.hash.length>1){
   const k=location.hash.slice(1), key=PROC_ALIAS[k]||k;
