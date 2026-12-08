@@ -15,6 +15,8 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - `src/layout.html` shell; `src/style.css`, `src/blog.css` styles.
 - `content/blog/*.md` — blog posts (front matter: title, description, keyword, date, category, cover, cover_alt, procedure, author, reviewer, draft).
 - `content/*.json` — gallery, surgeons, testimonials, founder (edited by the client via the CMS).
+- `content/seo.json` — client-written Google title + description per page (CMS: "Google: titles & settings"); empty = automatic text from `meta()`. After adding a new page run `SEO_INIT=1 npm run build` to append it, and commit the file.
+- `content/settings.json` — Search Console / Bing verification codes pasted by the client (a Vercel env var overrides).
 - `public/` — copied as-is (images in `public/assets/`, WebP preferred; uploads in `public/assets/uploads/`).
 - `api/auth.js`, `api/callback.js` — GitHub OAuth for the Decap CMS editor at `/admin`.
 - `vercel.json` — build settings, `trailingSlash: true`, redirects from old `.php` pages.
