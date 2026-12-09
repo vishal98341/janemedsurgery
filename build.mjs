@@ -16,8 +16,12 @@ const env = process.env;
 
 /* ---------- Settings (set in Vercel → Settings → Environment Variables; none are required) ---------- */
 const SITE = (env.SITE_URL || "https://www.janemedsurgical.com").replace(/\/$/, "");
-const GOOGLE_VERIFY = env.GOOGLE_SITE_VERIFICATION || "";         // Google Search Console "HTML tag" code
-const BING_VERIFY = env.BING_SITE_VERIFICATION || "";             // Bing Webmaster Tools meta code
+/* Search Console / Bing codes: the client pastes them in /admin → Website settings (content/settings.json); a Vercel env var wins if set.
+   Accepts just the code or the whole <meta ...> tag. */
+const SETTINGS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/settings.json"), "utf8")); } catch { return {}; } })();
+const verifyCode = v => { v = String(v || "").trim(); const m = v.match(/content=["']([^"']+)["']/); return (m ? m[1] : v).replace(/[^\w\-]/g, ""); };
+const GOOGLE_VERIFY = verifyCode(env.GOOGLE_SITE_VERIFICATION || SETTINGS.google_verification);
+const BING_VERIFY = verifyCode(env.BING_SITE_VERIFICATION || SETTINGS.bing_verification);
 const VERCEL_ANALYTICS = env.VERCEL_ANALYTICS === "1";            // turn on after enabling Web Analytics in Vercel
 const GA_ID = /^G-[A-Z0-9]+$/i.test(env.GA_MEASUREMENT_ID || "") ? env.GA_MEASUREMENT_ID.toUpperCase() : "G-G3KESCKB4J"; // Google Analytics 4 "Measurement ID" (G-XXXXXXX)
 const CMS_REPO = env.CMS_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "vishal98341/janemedsurgery");
@@ -170,16 +174,37 @@ ${VERCEL_ANALYTICS ? '<script defer src="/_vercel/insights/script.js"></script>\
   return C.fixLinks(head + layout.replace("{{MAIN}}", () => main) + "\n</body>\n</html>\n");
 }
 
+/* ---------- Client-written titles and descriptions (/admin → Page titles & descriptions → content/seo.json) ----------
+   An empty field means "use the automatic text". Run `SEO_INIT=1 npm run build` to add any new pages to the file. */
+const SEO_FILE = path.join(ROOT, "content/seo.json");
+const seoFile = fs.existsSync(SEO_FILE) ? JSON.parse(fs.readFileSync(SEO_FILE, "utf8")) : { pages: [] };
+const SEO = new Map((seoFile.pages || []).filter(e => e && e.path).map(e => [e.path, e]));
+const seoNew = [];
+
 /* ---------- Build every page ---------- */
 const pages = C.allPages();
 const seen = new Set();
+const titlesUsed = new Map();
 for (const pg of pages) {
   if (seen.has(pg.path)) continue; seen.add(pg.path);
   const main = C.fixLinks(pg.html());
   const m = meta(pg, main);
+  if (pg.key !== "post") {
+    const o = SEO.get(pg.path);
+    if (o) { if (strip(o.title)) m.title = strip(o.title); if (strip(o.description)) m.desc = strip(o.description); }
+    else seoNew.push({ page: strip(pg.title), path: pg.path, title: m.title, description: m.desc });
+  }
+  if (titlesUsed.has(m.title)) console.warn(`! Same Google title on ${titlesUsed.get(m.title)} and ${pg.path}: "${m.title}"`); else titlesUsed.set(m.title, pg.path);
+  if (m.title.length > 65) console.warn(`! Long Google title (${m.title.length} characters) on ${pg.path}`);
   write(path.join(pg.path, "index.html"), pageHTML({ key: pg.key, path: pg.path, main, m }));
 }
 { const main = C.fixLinks(C.P.notfound()); write("404.html", pageHTML({ key: "notfound", path: "/404.html", main, m: { title: "Page not found | JaneMED Surgical India", desc: "This page may have moved.", image: abs("/assets/og-default.jpg"), type: "website", ld: [ORG] }, noindex: true })); }
+
+if (seoNew.length && env.SEO_INIT === "1") {
+  seoFile.pages = [...(seoFile.pages || []), ...seoNew];
+  fs.writeFileSync(SEO_FILE, JSON.stringify(seoFile, null, 2) + "\n");
+  console.log(`Added ${seoNew.length} pages to content/seo.json`);
+} else if (seoNew.length) console.log(`Note: ${seoNew.length} pages use automatic Google text (not in content/seo.json). Run SEO_INIT=1 npm run build to add them.`);
 
 /* ---------- Sitemap, robots, blog feed ---------- */
 const urls = [...seen].map(p => { const post = posts.find(x => "/blog/" + x.slug + "/" === p); return `<url><loc>${SITE}${p}</loc><lastmod>${post ? (post.updated || post.date) : today}</lastmod></url>`; });
@@ -223,6 +248,26 @@ const cms = {
         dateField("Last updated (optional)", "updated", false, "Set this when you make a big change to an older article."),
         { label: "Save as draft (hide from website)", name: "draft", widget: "boolean", default: false, required: false }
       ] },
+    { name: "seo", label: "Google: titles & settings", editor: { preview: false }, files: [
+      { label: "Page titles & descriptions", name: "pages", file: "content/seo.json",
+        description: "What Google shows for each page: the blue title and the 1 to 2 lines under it. Blog posts have their own title and description inside each post. Changes appear on the website about a minute after you publish; Google updates its results over the following days or weeks.",
+        fields: [{ label: "Pages", name: "pages", widget: "list", allow_add: false, allow_remove: false, allow_reorder: false, collapsed: true, summary: "{{fields.page}}   {{fields.path}}", fields: [
+          { label: "Page", name: "page", widget: "hidden" },
+          { label: "Page address", name: "path", widget: "hidden" },
+          { label: "Google title (meta title)", name: "title", widget: "string", required: false,
+            hint: "The blue headline in Google and the browser tab. Aim for 50 to 60 characters. Put the treatment or topic first and end with | JaneMED Surgical. Every page needs a different title. Leave empty to use the automatic title.",
+            pattern: ["^.{0,65}$", "Please keep the title to 65 characters or fewer, or Google will cut it off."] },
+          { label: "Google description (meta description)", name: "description", widget: "text", required: false,
+            hint: "The 1 to 2 lines under the title in Google. Aim for 120 to 160 characters: what the page offers, who it is for, and a reason to click (for example: free virtual consultation). Leave empty to use the automatic description.",
+            pattern: ["^([\\s\\S]{70,170})?$", "Please write between 70 and 170 characters, or leave it empty."] }] }] },
+      { label: "Website settings (Search Console)", name: "settings", file: "content/settings.json",
+        description: "Codes that prove to Google and Bing that you own this website.",
+        fields: [
+          { label: "Google Search Console code", name: "google_verification", widget: "string", required: false,
+            hint: "In Google Search Console choose 'URL prefix', enter https://www.janemedsurgical.com/, pick the 'HTML tag' method and paste the whole tag here (or just the code inside content=\"...\"). Publish, wait 2 minutes, then click Verify in Search Console." },
+          { label: "Bing Webmaster Tools code", name: "bing_verification", widget: "string", required: false,
+            hint: "Optional. In Bing Webmaster Tools pick the 'HTML Meta Tag' method and paste the tag here." }] }
+    ] },
     { name: "site", label: "Website content", editor: { preview: false }, files: [
       { label: "Gallery photos", name: "gallery", file: "content/gallery.json", description: "Photos on the Gallery page. New photos at the top appear first.",
         fields: [{ label: "Photos", name: "photos", widget: "list", add_to_top: true, summary: "{{fields.caption}}", fields: [

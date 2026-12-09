@@ -1,0 +1,418 @@
+{
+  "pages": [
+    {
+      "page": "Home",
+      "path": "/",
+      "title": "Surgery in India for International Patients | JaneMED Surgical",
+      "description": "Gender-affirming, facial, breast, body, hair and dental treatment in Mumbai, exclusively for international patients. No waiting lists."
+    },
+    {
+      "page": "Facial Feminisation Surgery",
+      "path": "/facial-feminisation-surgery/",
+      "title": "Facial Feminisation Surgery in India | JaneMED Surgical India",
+      "description": "Facial Feminisation Surgery in Mumbai for international patients. Forehead, nose, jaw, chin, cheeks and lips, planned as one face."
+    },
+    {
+      "page": "Vaginoplasty",
+      "path": "/vaginoplasty/",
+      "title": "Vaginoplasty in India | JaneMED Surgical India",
+      "description": "Vaginoplasty in Mumbai for international patients. Penile inversion, peritoneal pull-through, sigmoid colon and more."
+    },
+    {
+      "page": "Breast Surgery",
+      "path": "/breast-surgery/",
+      "title": "Breast Surgery in India | JaneMED Surgical India",
+      "description": "Breast Surgery in Mumbai for international patients. Augmentation, uplift, reduction and reconstruction."
+    },
+    {
+      "page": "Body Contouring",
+      "path": "/body-contouring/",
+      "title": "Body Contouring in India | JaneMED Surgical India",
+      "description": "Body Contouring in Mumbai for international patients. 360° liposuction, tummy tuck, belt lipectomy, BBL, fat grafting, facelift and neck lift."
+    },
+    {
+      "page": "Hair Transplant",
+      "path": "/hair-transplant/",
+      "title": "Hair Transplant in India | JaneMED Surgical India",
+      "description": "Hair Transplant in Mumbai for international patients. FUE and FUT methods, including hairline restoration."
+    },
+    {
+      "page": "International Patients",
+      "path": "/international-patients/",
+      "title": "International Patients | JaneMED Surgical India",
+      "description": "Medical travel to Mumbai made simple for international patients: virtual consultation, e-Visa, hospital stay, recovery apartment and aftercare, all coordinated."
+    },
+    {
+      "page": "Your Journey",
+      "path": "/international-patients/your-journey/",
+      "title": "Your Journey | JaneMED Surgical India",
+      "description": "An unfamiliar trip becomes a clear sequence. Here is everything that happens, who is involved and what you need to do."
+    },
+    {
+      "page": "Why India",
+      "path": "/why-india/",
+      "title": "Why India | JaneMED Surgical India",
+      "description": "Two reasons stand out for most of our patients: the cost, and the surgeons."
+    },
+    {
+      "page": "Travel & Accommodation",
+      "path": "/travel-and-accommodation/",
+      "title": "Travel & Accommodation | JaneMED Surgical India",
+      "description": "Where you stay during your treatment, from the hospital room to recovery in Mumbai."
+    },
+    {
+      "page": "India e-Visa for medical treatment",
+      "path": "/e-visa/",
+      "title": "India e-Visa for medical treatment | JaneMED Surgical India",
+      "description": "Most international patients travel on India's e-Medical Visa, which you apply for online."
+    },
+    {
+      "page": "Recovery & Aftercare",
+      "path": "/recovery-and-aftercare/",
+      "title": "Recovery & Aftercare | JaneMED Surgical India",
+      "description": "Care continues at every stage: before surgery, in hospital, before you fly and once you are home."
+    },
+    {
+      "page": "Who We Are",
+      "path": "/about/",
+      "title": "Who We Are | JaneMED Surgical India",
+      "description": "JaneMED Surgical India is a Navi Mumbai medical travel facilitator for international patients, specialising in gender-affirming, plastic and cosmetic surgery."
+    },
+    {
+      "page": "Our Surgeons",
+      "path": "/surgeons/",
+      "title": "Our Surgeons | JaneMED Surgical India",
+      "description": "Meet JaneMED's own surgical team: plastic surgeons, a gynaecologist, laparoscopic surgeons and a dentist, with decades of combined experience."
+    },
+    {
+      "page": "Affiliated Hospitals",
+      "path": "/hospitals/",
+      "title": "Affiliated Hospitals | JaneMED Surgical India",
+      "description": "JaneMED is affiliated with established, fully equipped hospitals, including some of India's best-known healthcare brands."
+    },
+    {
+      "page": "Patient Care Team",
+      "path": "/patient-care-team/",
+      "title": "Patient Care Team | JaneMED Surgical India",
+      "description": "Surgery is one day. Your coordinator is with you for the whole journey."
+    },
+    {
+      "page": "Safety & Quality",
+      "path": "/safety-and-quality/",
+      "title": "Safety & Quality | JaneMED Surgical India",
+      "description": "How safety is managed at every stage. No surgery is risk-free, and we will always tell you so."
+    },
+    {
+      "page": "Before & After",
+      "path": "/before-and-after/",
+      "title": "Before & After | JaneMED Surgical India",
+      "description": "A small number of carefully chosen cases, each shown with written patient consent. More cases are shared privately during your consultation."
+    },
+    {
+      "page": "Patient Stories",
+      "path": "/patient-stories/",
+      "title": "Patient Stories | JaneMED Surgical India",
+      "description": "In their own words. Video stories are published on our YouTube channel."
+    },
+    {
+      "page": "Testimonials",
+      "path": "/testimonials/",
+      "title": "Testimonials | JaneMED Surgical India",
+      "description": "What international patients say about their surgery and care with JaneMED Surgical India in Mumbai."
+    },
+    {
+      "page": "International Patient FAQ",
+      "path": "/faq/",
+      "title": "International Patient FAQ | JaneMED Surgical India",
+      "description": "Straight answers to the questions we hear most. Ask us anything that is not covered here."
+    },
+    {
+      "page": "Surgery Costs",
+      "path": "/surgery-costs/",
+      "title": "Surgery Costs | JaneMED Surgical India",
+      "description": "What shapes the cost of surgery in India, how your individual estimate works, and how to save 5% by booking 4 months ahead."
+    },
+    {
+      "page": "Contact",
+      "path": "/contact/",
+      "title": "Contact | JaneMED Surgical India",
+      "description": "The quickest way to start is the consultation form. For anything else, reach us directly."
+    },
+    {
+      "page": "Book a Virtual Consultation",
+      "path": "/book-consultation/",
+      "title": "Book a Virtual Consultation | JaneMED Surgical India",
+      "description": "No travel needed for the first conversation. A patient coordinator reads every enquiry and replies by email or WhatsApp to arrange your call."
+    },
+    {
+      "page": "Legal",
+      "path": "/legal/",
+      "title": "Legal | JaneMED Surgical India",
+      "description": "Legal information for the JaneMED Surgical India website: privacy policy, terms of use and medical disclaimer."
+    },
+    {
+      "page": "Privacy policy",
+      "path": "/privacy-policy/",
+      "title": "Privacy policy | JaneMED Surgical India",
+      "description": "How JaneMED Surgical India collects, uses and protects the personal and medical details you share when you contact us or book a consultation."
+    },
+    {
+      "page": "Terms of use",
+      "path": "/terms/",
+      "title": "Terms of use | JaneMED Surgical India",
+      "description": "JaneMED Surgical India coordinates surgical, dental and related treatment in India for international patients."
+    },
+    {
+      "page": "Medical disclaimer",
+      "path": "/medical-disclaimer/",
+      "title": "Medical disclaimer | JaneMED Surgical India",
+      "description": "Content on this website is general information and is not medical advice. It does not replace a consultation with a qualified surgeon or doctor."
+    },
+    {
+      "page": "Laser Eye Surgery",
+      "path": "/laser-eye-surgery/",
+      "title": "Laser Eye Surgery | JaneMED Surgical India",
+      "description": "Freedom from glasses and contact lenses, with experienced eye surgeons in Mumbai. On its own, or planned around your other treatment."
+    },
+    {
+      "page": "Mommy Makeover",
+      "path": "/mommy-makeover/",
+      "title": "Mommy Makeover | JaneMED Surgical India",
+      "description": "Restore your shape after pregnancy by combining breast and body procedures in one planned trip, with one recovery and one package estimate."
+    },
+    {
+      "page": "Dentistry",
+      "path": "/dentistry/",
+      "title": "Dentistry | JaneMED Surgical India",
+      "description": "Implants, crowns, veneers and full smile makeovers with experienced dentists in Mumbai. On their own, or planned alongside your surgery."
+    },
+    {
+      "page": "Travel India",
+      "path": "/travel-india/",
+      "title": "Travel India | JaneMED Surgical India",
+      "description": "Many patients add a few days of travel before surgery, or once their surgeon clears them. Here are ideas close to Mumbai and further afield."
+    },
+    {
+      "page": "Gallery",
+      "path": "/gallery/",
+      "title": "Gallery | JaneMED Surgical India",
+      "description": "Arrivals, consultations, hospital care and the teams behind them. Updated regularly."
+    },
+    {
+      "page": "Forehead Contouring",
+      "path": "/facial-feminisation-surgery/forehead-contouring/",
+      "title": "Forehead Contouring in India | JaneMED Surgical India",
+      "description": "Forehead Contouring in Mumbai, India. Brow ridge reduction and brow shaping. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Rhinoplasty",
+      "path": "/facial-feminisation-surgery/rhinoplasty/",
+      "title": "Rhinoplasty in India | JaneMED Surgical India",
+      "description": "Rhinoplasty in Mumbai, India. Reshaping the nose to suit a softer face. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Jaw Contouring",
+      "path": "/facial-feminisation-surgery/jaw-contouring/",
+      "title": "Jaw Contouring in India | JaneMED Surgical India",
+      "description": "Jaw Contouring in Mumbai, India. Narrowing and softening the lower jaw. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Chin Surgery",
+      "path": "/facial-feminisation-surgery/chin-surgery/",
+      "title": "Chin Surgery in India | JaneMED Surgical India",
+      "description": "Chin Surgery in Mumbai, India. Reshaping the height, width and projection of the chin."
+    },
+    {
+      "page": "Cheek Augmentation & Reduction",
+      "path": "/facial-feminisation-surgery/cheek-augmentation-and-reduction/",
+      "title": "Cheek Augmentation & Reduction in India | JaneMED Surgical",
+      "description": "Cheek Augmentation & Reduction in Mumbai, India. Implants, fat grafting, cheek reduction and buccal fat removal."
+    },
+    {
+      "page": "Lip Contouring",
+      "path": "/facial-feminisation-surgery/lip-contouring/",
+      "title": "Lip Contouring in India | JaneMED Surgical India",
+      "description": "Lip Contouring in Mumbai, India. Lip lift and lip augmentation. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Blepharoplasty",
+      "path": "/facial-feminisation-surgery/blepharoplasty/",
+      "title": "Blepharoplasty in India | JaneMED Surgical India",
+      "description": "Blepharoplasty in Mumbai, India. Eyelid surgery to refresh and open the eyes."
+    },
+    {
+      "page": "Facelift",
+      "path": "/facial-feminisation-surgery/facelift/",
+      "title": "Facelift in India | JaneMED Surgical India",
+      "description": "Facelift in Mumbai, India. Including the MACS lift and face rejuvenation. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Neck Lift",
+      "path": "/facial-feminisation-surgery/neck-lift/",
+      "title": "Neck Lift in India | JaneMED Surgical India",
+      "description": "Neck Lift in Mumbai, India. Tightening loose skin and bands in the neck. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Hairline Restoration",
+      "path": "/facial-feminisation-surgery/hairline-restoration/",
+      "title": "Hairline Restoration in India | JaneMED Surgical India",
+      "description": "Hairline Restoration in Mumbai, India. Lowering and rounding the hairline. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Penile Inversion Vaginoplasty",
+      "path": "/vaginoplasty/penile-inversion/",
+      "title": "Penile Inversion Vaginoplasty in India | JaneMED Surgical",
+      "description": "Penile Inversion Vaginoplasty in Mumbai, India. The most widely performed technique."
+    },
+    {
+      "page": "Peritoneal Pull-Through Vaginoplasty",
+      "path": "/vaginoplasty/peritoneal-pull-through/",
+      "title": "Peritoneal Pull-Through Vaginoplasty in India | JaneMED",
+      "description": "Peritoneal Pull-Through Vaginoplasty in Mumbai, India. Peritoneum lines the upper canal (PPV)."
+    },
+    {
+      "page": "Hybrid PPV",
+      "path": "/vaginoplasty/hybrid-ppv/",
+      "title": "Hybrid PPV in India | JaneMED Surgical India",
+      "description": "Hybrid PPV in Mumbai, India. Skin and peritoneum combined. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Sigmoid Colon Vaginoplasty",
+      "path": "/vaginoplasty/sigmoid-colon/",
+      "title": "Sigmoid Colon Vaginoplasty in India | JaneMED Surgical India",
+      "description": "Sigmoid Colon Vaginoplasty in Mumbai, India. A segment of colon lines the canal."
+    },
+    {
+      "page": "Jejunum Vaginoplasty",
+      "path": "/vaginoplasty/jejunum/",
+      "title": "Jejunum Vaginoplasty in India | JaneMED Surgical India",
+      "description": "Jejunum Vaginoplasty in Mumbai, India. A segment of small intestine lines the canal."
+    },
+    {
+      "page": "Zero-Depth Vaginoplasty",
+      "path": "/vaginoplasty/zero-depth/",
+      "title": "Zero-Depth Vaginoplasty in India | JaneMED Surgical India",
+      "description": "Zero-Depth Vaginoplasty in Mumbai, India. Vulvoplasty without a canal. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Breast Augmentation",
+      "path": "/breast-surgery/breast-augmentation/",
+      "title": "Breast Augmentation in India | JaneMED Surgical India",
+      "description": "Breast Augmentation in Mumbai, India. Implants or fat transfer to add volume."
+    },
+    {
+      "page": "Breast Uplift",
+      "path": "/breast-surgery/breast-uplift/",
+      "title": "Breast Uplift in India | JaneMED Surgical India",
+      "description": "Breast Uplift in Mumbai, India. Mastopexy to lift and reshape. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Breast Reduction",
+      "path": "/breast-surgery/breast-reduction/",
+      "title": "Breast Reduction in India | JaneMED Surgical India",
+      "description": "Breast Reduction in Mumbai, India. Removing tissue for a smaller, lighter breast."
+    },
+    {
+      "page": "Breast Reconstruction",
+      "path": "/breast-surgery/breast-reconstruction/",
+      "title": "Breast Reconstruction in India | JaneMED Surgical India",
+      "description": "Breast Reconstruction in Mumbai, India. Rebuilding the breast after surgery or for congenital differences."
+    },
+    {
+      "page": "360° Liposuction",
+      "path": "/body-contouring/360-liposuction/",
+      "title": "360° Liposuction in India | JaneMED Surgical India",
+      "description": "360° Liposuction in Mumbai, India. Circumferential liposuction, also part of tummy tuck and belt lipectomy."
+    },
+    {
+      "page": "Tummy Tuck",
+      "path": "/body-contouring/tummy-tuck/",
+      "title": "Tummy Tuck in India | JaneMED Surgical India",
+      "description": "Tummy Tuck in Mumbai, India. Abdominoplasty with muscle repair. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Belt Lipectomy",
+      "path": "/body-contouring/belt-lipectomy/",
+      "title": "Belt Lipectomy in India | JaneMED Surgical India",
+      "description": "Belt Lipectomy in Mumbai, India. Removing loose skin around the whole waist. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Brazilian Butt Lift",
+      "path": "/body-contouring/brazilian-butt-lift/",
+      "title": "Brazilian Butt Lift in India | JaneMED Surgical India",
+      "description": "Brazilian Butt Lift in Mumbai, India. Your own fat, moved to the buttocks and hips (BBL)."
+    },
+    {
+      "page": "Arm Lift",
+      "path": "/body-contouring/arm-lift/",
+      "title": "Arm Lift in India | JaneMED Surgical India",
+      "description": "Arm Lift in Mumbai, India. Brachioplasty to remove loose upper-arm skin. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Fat Grafting",
+      "path": "/body-contouring/fat-grafting/",
+      "title": "Fat Grafting in India | JaneMED Surgical India",
+      "description": "Fat Grafting in Mumbai, India. Your own fat, moved to add volume where you want it."
+    },
+    {
+      "page": "Butt Implants",
+      "path": "/body-contouring/butt-implants/",
+      "title": "Butt Implants in India | JaneMED Surgical India",
+      "description": "Butt Implants in Mumbai, India. Silicone implants for buttock shape. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "Hip Implants",
+      "path": "/body-contouring/hip-implants/",
+      "title": "Hip Implants in India | JaneMED Surgical India",
+      "description": "Hip Implants in Mumbai, India. Customised and 3-D designed implants for the hip line."
+    },
+    {
+      "page": "FUE Hair Transplant",
+      "path": "/hair-transplant/fue-hair-transplant/",
+      "title": "FUE Hair Transplant in India | JaneMED Surgical India",
+      "description": "FUE Hair Transplant in Mumbai, India. Follicular unit extraction. Who it suits, how it works, recovery and risks, with a free virtual consultation."
+    },
+    {
+      "page": "FUT Hair Transplant",
+      "path": "/hair-transplant/fut-hair-transplant/",
+      "title": "FUT Hair Transplant in India | JaneMED Surgical India",
+      "description": "FUT Hair Transplant in Mumbai, India. Follicular unit transplantation, the strip method."
+    },
+    {
+      "page": "Surgery in India from Australia",
+      "path": "/international-patients/australia/",
+      "title": "Surgery in India from Australia | JaneMED Surgical India",
+      "description": "What to plan when you travel from Australia to Mumbai for surgery: consultation times, flights, visas and follow-up once you are home."
+    },
+    {
+      "page": "Surgery in India from United Kingdom",
+      "path": "/international-patients/uk/",
+      "title": "Surgery in India from United Kingdom | JaneMED Surgical India",
+      "description": "What to plan when you travel from the United Kingdom to Mumbai for surgery: consultation times, flights, visas and follow-up once you are home."
+    },
+    {
+      "page": "Surgery in India from United States",
+      "path": "/international-patients/usa/",
+      "title": "Surgery in India from United States | JaneMED Surgical India",
+      "description": "What to plan when you travel from the United States to Mumbai for surgery: consultation times, flights, visas and follow-up once you are home."
+    },
+    {
+      "page": "Surgery in India from Canada",
+      "path": "/international-patients/canada/",
+      "title": "Surgery in India from Canada | JaneMED Surgical India",
+      "description": "What to plan when you travel from Canada to Mumbai for surgery: consultation times, flights, visas and follow-up once you are home."
+    },
+    {
+      "page": "Surgery in India from Europe",
+      "path": "/international-patients/europe/",
+      "title": "Surgery in India from Europe | JaneMED Surgical India",
+      "description": "What to plan when you travel from Europe to Mumbai for surgery: consultation times, flights, visas and follow-up once you are home."
+    },
+    {
+      "page": "Blog",
+      "path": "/blog/",
+      "title": "Blog: Guides for International Patients | JaneMED",
+      "description": "Practical guides on gender-affirming and plastic surgery in India: procedures, recovery, costs, e-Visa and travelling to Mumbai for treatment."
+    }
+  ]
+}
