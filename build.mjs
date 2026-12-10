@@ -48,6 +48,8 @@ const gallery = readJSON("content/gallery.json").photos.filter(g => g.image);
 const founder = readJSON("content/founder.json");
 
 const blogDir = path.join(ROOT, "content/blog");
+const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const toList = v => (Array.isArray(v) ? v : String(v || "").split(",")).map(x => String(x || "").trim()).filter(Boolean);
 const posts = fs.readdirSync(blogDir).filter(f => f.endsWith(".md")).map(f => {
   const raw = fs.readFileSync(path.join(blogDir, f), "utf8");
   const m = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
@@ -61,15 +63,19 @@ const posts = fs.readdirSync(blogDir).filter(f => f.endsWith(".md")).map(f => {
     .replace(/<a href="(https?:\/\/[^"]+)"/g, (a, u) => u.startsWith(SITE) ? a : `<a href="${u}" target="_blank" rel="noopener"`);
   const words = strip(html).split(" ").length;
   return {
-    slug: f.replace(/\.md$/, ""), title: String(fm.title || f), description: String(fm.description || ""),
+    file: f.replace(/\.md$/, ""), slug: slugify(fm.url) || f.replace(/\.md$/, ""),
+    title: String(fm.title || f), seo_title: String(fm.seo_title || "").trim(), description: String(fm.description || ""), tags: [...new Set(toList(fm.tags))],
     date: day(fm.date) || today, updated: day(fm.updated), cover: fm.cover || "", cover_alt: fm.cover_alt || "",
     category: fm.category || "Guides", author: fm.author || "JaneMED Team", reviewer: fm.reviewer || "",
     keyword: fm.keyword || "", procedure: fm.procedure || "", html, readMin: Math.max(1, Math.round(words / 220))
   };
 }).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+/* Two posts can't share an address: the second one keeps its file name. */
+{ const used = new Set(); for (const p of posts) { if (used.has(p.slug)) { console.warn(`! Page address "${p.slug}" is used twice; ${p.file} keeps /blog/${p.file}/`); p.slug = p.file; } used.add(p.slug); } }
 
 const webp = fs.readdirSync(path.join(ROOT, "public/assets")).filter(f => f.endsWith(".webp"));
 const guideSlugs = [["guide-ffs", "ffs-procedures-explained-recovery-timeline"], ["guide-vaginoplasty", "vaginoplasty-techniques-compared"], ["guide-travel", "travelling-to-india-for-plastic-surgery"], ["guide-mumbai", "surgical-stay-in-mumbai-what-to-expect"], ["guide-consultations", "how-international-consultations-work"]];
+guideSlugs.forEach(g => { const p = posts.find(x => x.file === g[1]); if (p) g[1] = p.slug; });
 const DATA = { site: SITE, webp, surgeons, testimonials, founder, gallery, posts, guideSlugs };
 
 /* ---------- Load the templates ---------- */
@@ -121,8 +127,8 @@ function meta(pg, main) {
   else if (C.CATS[k]) { title = brand(`${C.CATS[k].long} in India`); desc = `${C.CATS[k].long} in Mumbai for international patients. ${C.CATS[k].blurb} Experienced surgeons, coordinated travel and a free virtual consultation.`; }
   else if (C.PROCS[k]) { const p = C.PROCS[k]; title = brand(`${p.name} in India`); desc = `${p.name} in Mumbai, India. ${p.short} Who it suits, how it works, recovery and risks, with a free virtual consultation.`;
     ld.push({ "@type": "MedicalProcedure", name: p.name, description: strip(p.how), url: SITE + pg.path, procedureType: "https://schema.org/SurgicalProcedure" }); }
-  else if (k === "post") { const p = pg.post; title = brand(p.title); desc = p.description; image = p.cover; type = "article";
-    ld.push({ "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, image: p.cover ? abs(p.cover) : SITE + "/assets/og-default.jpg", author: { "@type": "Organization", name: p.author || "JaneMED Team" }, ...(p.reviewer ? { reviewedBy: { "@type": "Person", name: p.reviewer } } : {}), publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: SITE + pg.path, ...(p.keyword ? { keywords: p.keyword } : {}) }); }
+  else if (k === "post") { const p = pg.post; title = p.seo_title || brand(p.title); desc = p.description; image = p.cover; type = "article";
+    ld.push({ "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, image: p.cover ? abs(p.cover) : SITE + "/assets/og-default.jpg", author: { "@type": "Organization", name: p.author || "JaneMED Team" }, ...(p.reviewer ? { reviewedBy: { "@type": "Person", name: p.reviewer } } : {}), publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: SITE + pg.path, ...(p.keyword || p.tags.length ? { keywords: [p.keyword, ...p.tags].filter(Boolean).join(", ") } : {}) }); }
   else if (k === "blog") { title = "Blog: Guides for International Patients | JaneMED"; desc = "Practical guides on gender-affirming and plastic surgery in India: procedures, recovery, costs, e-Visa and travelling to Mumbai for treatment."; }
   else { title = brand(pg.title); }
   if (!desc) desc = DESC[k] || lede || (main.match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1] || ORG.description;
@@ -200,6 +206,12 @@ for (const pg of pages) {
 }
 { const main = C.fixLinks(C.P.notfound()); write("404.html", pageHTML({ key: "notfound", path: "/404.html", main, m: { title: "Page not found | JaneMED Surgical India", desc: "This page may have moved.", image: abs("/assets/og-default.jpg"), type: "website", ld: [ORG] }, noindex: true })); }
 
+/* A post whose address was changed in /admin: its old address forwards to the new one */
+for (const p of posts) if (p.slug !== p.file && !seen.has(`/blog/${p.file}/`)) {
+  const to = `/blog/${p.slug}/`;
+  write(`blog/${p.file}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escHTML(p.title)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>This article has moved: <a href="${to}">${escHTML(p.title)}</a></p></body></html>\n`);
+}
+
 if (seoNew.length && env.SEO_INIT === "1") {
   seoFile.pages = [...(seoFile.pages || []), ...seoNew];
   fs.writeFileSync(SEO_FILE, JSON.stringify(seoFile, null, 2) + "\n");
@@ -235,20 +247,28 @@ const cms = {
       preview_path: "blog/{{slug}}/", sortable_fields: ["date", "title", "category"], summary: "{{title}}  ·  {{date}}",
       fields: [
         { label: "Title", name: "title", widget: "string", hint: "The headline, also shown in Google. Aim for 40 to 60 characters and include the phrase people search for, for example: PPV Vaginoplasty in India: Recovery Week by Week." },
+        { label: "SEO title", name: "seo_title", widget: "string", required: false, hint: "The blue headline in Google, if you want it different from the article title above. Aim for 50 to 60 characters, focus keyword near the start. Leave empty to use: Article title | JaneMED Surgical India.", pattern: ["^.{0,65}$", "Please keep the SEO title to 65 characters or fewer, or Google will cut it off."] },
+        { label: "Page address (slug)", name: "url", widget: "string", required: false, hint: "The end of the web address: www.janemedsurgical.com/blog/THIS-PART/. Short, lowercase words joined by hyphens, with your focus keyword, for example: ffs-recovery-timeline. Leave empty to keep the address made from the title. If you change it later, the old address forwards to the new one automatically.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$|^$", "Use only lowercase letters, numbers and hyphens, for example: ffs-recovery-timeline"] },
         { label: "Google description", name: "description", widget: "text", hint: "The 1 to 2 lines shown under your title in Google results. Aim for 120 to 160 characters and say what the reader will learn.", pattern: ["^[\\s\\S]{70,170}$", "Please write between 70 and 170 characters."] },
         { label: "Main search phrase (focus keyword)", name: "keyword", widget: "string", required: false, hint: "What would a patient type into Google to find this article? For example: ffs surgery india. Use it in the title, the first paragraph and one heading." },
         dateField("Publish date", "date"),
-        { label: "Category", name: "category", widget: "select", options: ["Facial feminisation", "Vaginoplasty", "Breast & body", "Hair & dental", "Medical travel", "Getting started", "Patient stories"], default: "Medical travel" },
+        { label: "Category", name: "category", widget: "relation", collection: "blogsetup", file: "categories", search_fields: ["categories.*.name"], value_field: "categories.*.name", display_fields: ["categories.*.name"], options_length: 100, hint: "To add a new category, go to Blog setup → Blog categories." },
+        { label: "Tags", name: "tags", widget: "list", required: false, hint: "A few topics this article covers, separated by commas, for example: recovery, FFS, travel tips. Shown at the end of the article and read by Google." },
         { label: "Cover photo", name: "cover", widget: "image", required: false, hint: "A landscape photo works best. Use photos you have permission to publish." },
-        { label: "Cover photo description", name: "cover_alt", widget: "string", required: false, hint: "Describe the photo in a few words, for Google Images and visitors using screen readers. For example: Surgeon marking a patient before facial surgery." },
+        { label: "Cover photo alt text", name: "cover_alt", widget: "string", required: false, hint: "Describe the photo in a few words, for Google Images and visitors using screen readers. For example: Surgeon marking a patient before facial surgery. For photos inside the article, the alt text box appears when you add the image (+ → Image)." },
         { label: "Related treatment page", name: "procedure", widget: "select", required: false, options: procOptions, hint: "Adds a link box to this treatment page next to the article. Linking articles to treatment pages helps both rank in Google." },
         { label: "Author", name: "author", widget: "string", default: "JaneMED Team" },
         { label: "Medically reviewed by", name: "reviewer", widget: "string", required: false, hint: "Name and title of the surgeon who checked this article, for example: Dr A. Sharma, Plastic Surgeon. Google trusts medical articles more when a qualified doctor has reviewed them." },
-        { label: "Article", name: "body", widget: "markdown", hint: "Use 'Heading 2' for main sections. Keep paragraphs short. Link to related treatment pages, for example /vaginoplasty/." },
-        dateField("Last updated (optional)", "updated", false, "Set this when you make a big change to an older article."),
+        { label: "Article", name: "body", widget: "markdown", hint: "Use 'Heading 2' for main sections. Keep paragraphs short. Link to related treatment pages, for example /vaginoplasty/. To add a photo: click + then Image, choose the photo and fill in 'Alt Text'. The SEO checklist on the right updates as you type." },
+        dateField("Last updated", "updated", false, "Set this when you make a big change to an older article."),
         { label: "Save as draft (hide from website)", name: "draft", widget: "boolean", default: false, required: false }
       ] },
-    { name: "seo", label: "Google: titles & settings", editor: { preview: false }, files: [
+    { name: "blogsetup", label: "Blog setup", editor: { preview: false }, files: [
+      { label: "Blog categories", name: "categories", file: "content/categories.json", description: "The categories you can choose for a blog post. Visitors can filter the blog by category. If you rename a category here, also update the posts that use the old name.",
+        fields: [{ label: "Categories", name: "categories", widget: "list", summary: "{{fields.name}}", add_to_top: false, fields: [
+          { label: "Category name", name: "name", widget: "string", hint: "Short and clear, for example: Breast & body" }] }] }
+    ] },
+    { name: "seo", label: "Google: titles & settings", files: [
       { label: "Page titles & descriptions", name: "pages", file: "content/seo.json",
         description: "What Google shows for each page: the blue title and the 1 to 2 lines under it. Blog posts have their own title and description inside each post. Changes appear on the website about a minute after you publish; Google updates its results over the following days or weeks.",
         fields: [{ label: "Pages", name: "pages", widget: "list", allow_add: false, allow_remove: false, allow_reorder: false, collapsed: true, summary: "{{fields.page}}   {{fields.path}}", fields: [
@@ -272,7 +292,7 @@ const cms = {
       { label: "Gallery photos", name: "gallery", file: "content/gallery.json", description: "Photos on the Gallery page. New photos at the top appear first.",
         fields: [{ label: "Photos", name: "photos", widget: "list", add_to_top: true, summary: "{{fields.caption}}", fields: [
           { label: "Photo", name: "image", widget: "image" },
-          { label: "Caption", name: "caption", widget: "string", hint: "A short description, also used for Google Images." },
+          { label: "Caption (also the photo's alt text)", name: "caption", widget: "string", hint: "A short description of the photo. It is shown under the photo and used as the alt text for Google Images and screen readers." },
           { label: "Category", name: "category", widget: "select", options: C.GAL_CATS.filter(c => c !== "All"), default: "Patient care" }] }] },
       { label: "Surgeons", name: "surgeons", file: "content/surgeons.json", description: "Surgeon cards on the Surgeons, Who We Are, home and Dentistry pages.",
         fields: [{ label: "Surgeons", name: "surgeons", widget: "list", summary: "{{fields.name}} {{fields.role}}", fields: [
@@ -307,18 +327,10 @@ var config = ${JSON.stringify(cms)};
 config.backend.base_url = location.origin;
 CMS.registerPreviewStyle("/assets/site.css?v=${V}");
 CMS.registerPreviewStyle("${FONTS}");
-var PostPreview = createClass({ render: function () {
-  var e = this.props.entry;
-  return h("div", { className: "wrap", style: { padding: "32px 20px" } },
-    h("span", { className: "eyebrow" }, e.getIn(["data", "category"])),
-    h("h1", { style: { margin: "12px 0" } }, e.getIn(["data", "title"])),
-    h("p", { className: "lede" }, e.getIn(["data", "description"])),
-    h("div", { className: "prose post-body", style: { marginTop: "28px" } }, this.props.widgetFor("body")));
-} });
-CMS.registerPreviewTemplate("blog", PostPreview);
+{{ADMIN_PREVIEW}}
 CMS.init({ config: config });
 </script>
 </body></html>
-`);
+`.replace("{{ADMIN_PREVIEW}}", () => read("src/admin-preview.js")));
 
 console.log(`Built ${seen.size} pages + 404, ${posts.length} blog posts, sitemap with ${urls.length} URLs. CMS repo: ${CMS_REPO}`);

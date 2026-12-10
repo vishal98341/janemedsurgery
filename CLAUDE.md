@@ -16,6 +16,9 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - `content/blog/*.md` — blog posts (front matter: title, description, keyword, date, category, cover, cover_alt, procedure, author, reviewer, draft).
 - `content/*.json` — gallery, surgeons, testimonials, founder (edited by the client via the CMS).
 - `content/seo.json` — client-written Google title + description per page (CMS: "Google: titles & settings"); empty = automatic text from `meta()`. After adding a new page run `SEO_INIT=1 npm run build` to append it, and commit the file.
+- Blog front matter also takes optional `seo_title` (Google title; else `Title | JaneMED…`), `url` (custom slug; the old file-name address gets a forwarding page) and `tags` (shown at the end of the post, added to JSON-LD keywords).
+- `content/categories.json` — blog categories the client manages (CMS: "Blog setup → Blog categories"); the post's Category field is a relation to it.
+- `src/admin-preview.js` — inlined into `/admin`: live Google preview + Yoast-style SEO/readability checklist for blog posts, and Google previews for "Page titles & descriptions".
 - `content/settings.json` — Search Console / Bing verification codes pasted by the client (a Vercel env var overrides).
 - `public/` — copied as-is (images in `public/assets/`, WebP preferred; uploads in `public/assets/uploads/`).
 - `api/auth.js`, `api/callback.js` — GitHub OAuth for the Decap CMS editor at `/admin`.

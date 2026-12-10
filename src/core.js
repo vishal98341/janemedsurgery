@@ -993,6 +993,7 @@ ${p.cover?`<div class="wrap"><figure class="post-cover"><img src="${A(p.cover)}"
 <section class="band tight"><div class="wrap post-grid">
   <div class="prose post-body">${p.html}
     ${p.updated && String(p.updated)!==String(p.date)?`<p class="small">Last updated ${fmtDate(p.updated)}.</p>`:""}
+    ${p.tags&&p.tags.length?`<ul class="post-tags" aria-label="Topics">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
     <div class="note">This article is general information, not medical advice. Your surgeon decides what is right for you after a consultation.</div>
   </div>
   <aside class="post-side">
