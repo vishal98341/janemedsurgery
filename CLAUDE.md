@@ -11,7 +11,7 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - Static site generator in plain Node: `npm install`, then `npm run build` → writes `dist/` (`npm run preview` to view locally).
 - `build.mjs` loads `src/core.js` in `node:vm` (with `__DATA` injected), renders every route to `dist/<path>/index.html`, and writes `assets/site.css`, `assets/app.js`, `assets/data.js`, `sitemap.xml`, `robots.txt`, `blog/feed.xml`, `404.html`, `admin/index.html`.
 - `src/core.js` — all page data and template functions (`P.<key>`), `PATHS` (page key → real URL), `fixLinks()` (rewrites `href="#key"` to real paths), nav/menus/footer.
-- `src/runtime.js` — browser behaviour: menus, drawer, gallery/results filters, lightbox, consult form (WhatsApp/email hand-off, `?estimate=1`), start-up pop-up, chat assistant, and redirect of old `/#key` links to real URLs.
+- `src/runtime.js` — browser behaviour: menus, drawer, gallery/results filters, lightbox, consult form (posts to `/api/enquiry/`, `?estimate=1`), start-up pop-up, chat assistant, and redirect of old `/#key` links to real URLs.
 - `src/layout.html` shell; `src/style.css`, `src/blog.css` styles.
 - `content/blog/*.md` — blog posts (front matter: title, description, keyword, date, category, cover, cover_alt, procedure, author, reviewer, draft).
 - `content/*.json` — gallery, surgeons, testimonials, founder (edited by the client via the CMS).
@@ -22,6 +22,7 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - `content/settings.json` — Search Console / Bing verification codes pasted by the client (a Vercel env var overrides).
 - `public/` — copied as-is (images in `public/assets/`, WebP preferred; uploads in `public/assets/uploads/`).
 - `api/auth.js`, `api/callback.js` — GitHub OAuth for the Decap CMS editor at `/admin`.
+- `api/enquiry.js` — emails the consultation form to info@janemedsurgical.com over SMTP.
 - `vercel.json` — build settings, `trailingSlash: true`, redirects from old `.php` pages.
 
 ## Rules
@@ -32,4 +33,4 @@ Client: JaneMED Surgical India, Navi Mumbai medical-travel facilitator (gender-a
 - Don't add patient names, surgeon names or countries that the client hasn't supplied.
 
 ## Env vars (Vercel)
-`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET` (CMS login), `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `VERCEL_ANALYTICS=1`, `GA_MEASUREMENT_ID` (Google Analytics 4, defaults to `G-G3KESCKB4J` in build.mjs; WhatsApp/email/phone taps sent as `generate_lead`), optional `SITE_URL`, `CMS_REPO`, `CMS_BRANCH`.
+`OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET` (CMS login), `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, optional `SMTP_PORT` / `ENQUIRY_TO` (consultation form email; the form cannot send without them), `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `VERCEL_ANALYTICS=1`, `GA_MEASUREMENT_ID` (Google Analytics 4, defaults to `G-G3KESCKB4J` in build.mjs; WhatsApp/email/phone taps sent as `generate_lead`), optional `SITE_URL`, `CMS_REPO`, `CMS_BRANCH`.

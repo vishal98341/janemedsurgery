@@ -819,11 +819,12 @@ ${pageHero({crumb:crumbs(["Home","home"],"Book a Virtual Consultation"), eyebrow
       <div class="field"><label for="f-cond">Medical conditions (if any)</label><textarea id="f-cond" name="cond" rows="3" placeholder="For example diabetes, high blood pressure, allergies or current medications. Write &quot;None&quot; if there are none."></textarea></div>
     </div>
     <div class="fgroup"><span class="eyebrow">Records (optional)</span>
-      <p class="note"><b>Have medical reports or photos?</b> Complete this form first. You can then attach your files in WhatsApp or email when you send your enquiry.</p>
+      <p class="note"><b>Have medical reports or photos?</b> You can share them with your patient coordinator once they reply to your request.</p>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" rows="4" placeholder="Anything you would like the surgeon to know"></textarea></div>
     </div>
     <div class="fgroup"><label class="consent"><input type="checkbox" id="f-consent" required><span>I agree to the <a class="link" href="#privacy">privacy policy</a> and to being contacted about my enquiry.</span></label>
-      <p class="err" id="ferr" hidden></p>
+      <input id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="err" id="ferr" role="alert" hidden></p>
       <button class="btn btn-primary" type="submit">Request Consultation ${arrow}</button></div>
   </form></div>
   <aside class="stack-lg">

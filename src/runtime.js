@@ -83,15 +83,25 @@ if(PAGE==="gallery"){
 /* Consultation form */
 if(PAGE==="consult"){
   if(new URLSearchParams(location.search).get("estimate")) $("#f-msg").value = "I would like an individual treatment estimate.";
-  $("#cform").addEventListener("submit", e=>{
+  $("#cform").addEventListener("submit", async e=>{
     e.preventDefault();
     const miss=[]; if(!$("#f-name").value.trim()) miss.push("your name"); if(!/^\S+@\S+\.\S+$/.test($("#f-email").value)) miss.push("a valid email"); if(!$("#f-country").value) miss.push("your country"); if(!$("#f-consent").checked) miss.push("your agreement to be contacted");
     if(miss.length){ const er=$("#ferr"); er.hidden=false; er.textContent = "Please add " + miss.join(", ") + " so we can reply."; return; }
-    const name=$("#f-name").value.trim().split(" ")[0];
-    const picked=n=>(document.querySelector(`#cform input[name="${n}"]:checked`)||{}).value||"Not specified";
-    const proc=picked("proc");
-    const msg=`Hi JaneMED, I'd like a consultation.\nName: ${$("#f-name").value.trim()}\nEmail: ${$("#f-email").value.trim()}\nPhone / WhatsApp: ${$("#f-phone").value.trim()||"Not specified"}\nCountry: ${$("#f-country").value}\nProcedure: ${proc}\nPreferred consultation: ${picked("method")}\nTimeframe: ${$("#f-time").value||"Not specified"}\nPrevious surgery: ${picked("prev")}\nMedical conditions: ${$("#f-cond").value.trim()||"Not specified"}\nMessage: ${$("#f-msg").value.trim()||"-"}`;
-    $("#formWrap").innerHTML = fixLinks(`<div class="done"><span class="eyebrow">Almost done</span><h2>Thank you, ${esc(name)}.</h2><p class="muted">Tap a button below to send your enquiry to our patient coordinators on WhatsApp or by email. They reply from 10:00 am to 9:00 pm IST.</p><p class="note"><b>Medical reports or photos?</b> Attach them in WhatsApp or email when you send your enquiry.</p>${copyLine(WA_TXT,"WhatsApp number")}<div class="btn-row"><a class="btn btn-wa" href="${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-ghost" href="mailto:${EMAIL}?subject=${encodeURIComponent("Consultation enquiry: "+name)}&body=${encodeURIComponent(msg)}">Send by email</a></div></div>`);
+    const er=$("#ferr"), btn=$("#cform button[type=submit]"), label=btn.innerHTML;
+    if(btn.disabled) return;
+    const val=id=>$(id).value.trim(), picked=n=>(document.querySelector(`#cform input[name="${n}"]:checked`)||{}).value||"";
+    const name=val("#f-name").split(" ")[0];
+    er.hidden=true; btn.disabled=true; btn.textContent="Sending…";
+    let ok=false;
+    try{
+      const r=await fetch("/api/enquiry/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        name:val("#f-name"), email:val("#f-email"), phone:val("#f-phone"), country:val("#f-country"), proc:picked("proc"), method:picked("method"),
+        time:val("#f-time"), prev:picked("prev"), cond:val("#f-cond"), msg:val("#f-msg"), consent:$("#f-consent").checked, website:val("#f-website")})});
+      ok=r.ok && (await r.json()).ok===true;
+    }catch(_){}
+    if(!ok){ btn.disabled=false; btn.innerHTML=label; er.hidden=false; er.textContent=`Sorry, your request could not be sent. Your answers are still here, so please try again, or write to ${EMAIL}.`; return; }
+    if(typeof window.gtag==="function") window.gtag("event","generate_lead",{method:"form", page:PAGE});
+    $("#formWrap").innerHTML = `<div class="done" role="status"><span class="eyebrow">Request sent</span><h2>Thank you, ${esc(name)}.</h2><p class="muted">We have received your consultation request. A patient coordinator will read it and reply by email or WhatsApp.</p><p class="note"><b>Medical reports or photos?</b> You can share them with your coordinator once they reply.</p></div>`;
     window.scrollTo({top:$("#formWrap").getBoundingClientRect().top+scrollY-100,behavior:"smooth"});
   });
 }
