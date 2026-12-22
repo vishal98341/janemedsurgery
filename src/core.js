@@ -3,9 +3,7 @@
    Editable content (blog, gallery, surgeons, testimonials, founder) lives in /content and is edited at /admin. */
 const WA = "https://wa.me/917900170669";
 const WA_TXT = "+91 79001 70669";
-const EMAIL = "janemedsurgical@gmail.com";
-/* Where enquiries from the consultation form and chat assistant are addressed (EMAIL is the address shown on the site) */
-const FORM_EMAIL = "info@janemedsurgical.com";
+const EMAIL = "info@janemedsurgical.com";
 
 /* ================= DATA ================= */
 const CATS = {

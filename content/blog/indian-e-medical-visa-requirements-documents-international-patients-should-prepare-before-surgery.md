@@ -383,7 +383,7 @@ Whether you are considering gender-affirming surgery, cosmetic surgery or dental
 
 **WhatsApp:** +91 79001 70669
 
-**Email:** janemedsurgical@gmail.com
+**Email:** info@janemedsurgical.com
 
 **Location:** Navi Mumbai, Maharashtra, India
 

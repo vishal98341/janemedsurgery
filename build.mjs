@@ -101,7 +101,7 @@ const ORG = {
   "@type": "MedicalBusiness", "@id": SITE + "/#org", name: "JaneMED Surgical India", url: SITE + "/",
   logo: SITE + "/assets/logo.png", image: SITE + "/assets/og-default.jpg",
   description: "Medical travel facilitator in Navi Mumbai for gender-affirming, plastic, cosmetic and dental treatment, exclusively for international patients.",
-  telephone: "+91 79001 70669", email: "janemedsurgical@gmail.com",
+  telephone: "+91 79001 70669", email: "info@janemedsurgical.com",
   address: { "@type": "PostalAddress", streetAddress: "E-109, APMC Market Yard, Vashi", addressLocality: "Navi Mumbai", postalCode: "400705", addressRegion: "Maharashtra", addressCountry: "IN" },
   sameAs: C.SOCIALS.map(s => s.url), areaServed: "Worldwide"
 };
