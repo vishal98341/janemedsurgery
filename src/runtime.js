@@ -83,15 +83,15 @@ if(PAGE==="gallery"){
 /* Consultation form */
 if(PAGE==="consult"){
   if(new URLSearchParams(location.search).get("estimate")) $("#f-msg").value = "I would like an individual treatment estimate.";
-  $("#f-files").onchange = e => { const n=e.target.files.length; $("#fileLabel").textContent = n ? `${n} file${n>1?"s":""} ready to send` : "Add medical reports or photos."; };
   $("#cform").addEventListener("submit", e=>{
     e.preventDefault();
     const miss=[]; if(!$("#f-name").value.trim()) miss.push("your name"); if(!/^\S+@\S+\.\S+$/.test($("#f-email").value)) miss.push("a valid email"); if(!$("#f-country").value) miss.push("your country"); if(!$("#f-consent").checked) miss.push("your agreement to be contacted");
     if(miss.length){ const er=$("#ferr"); er.hidden=false; er.textContent = "Please add " + miss.join(", ") + " so we can reply."; return; }
     const name=$("#f-name").value.trim().split(" ")[0];
-    const proc=(document.querySelector('input[name="proc"]:checked')||{}).value||"Not specified";
-    const msg=`Hi JaneMED, I'd like a consultation.\nName: ${$("#f-name").value.trim()}\nEmail: ${$("#f-email").value.trim()}\nCountry: ${$("#f-country").value}\nProcedure: ${proc}\nMedical conditions: ${$("#f-cond").value.trim()||"Not specified"}\nMessage: ${$("#f-msg").value.trim()||"-"}`;
-    $("#formWrap").innerHTML = fixLinks(`<div class="done"><span class="eyebrow">Almost done</span><h2>Thank you, ${esc(name)}.</h2><p class="muted">Tap the button below to send your enquiry to our patient coordinators on WhatsApp. They reply from 10:00 am to 9:00 pm IST.</p>${copyLine(WA_TXT,"WhatsApp number")}<div class="btn-row"><a class="btn btn-wa" href="${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-ghost" href="mailto:${FORM_EMAIL}?subject=${encodeURIComponent("Consultation enquiry: "+name)}&body=${encodeURIComponent(msg)}">Send by email</a></div></div>`);
+    const picked=n=>(document.querySelector(`#cform input[name="${n}"]:checked`)||{}).value||"Not specified";
+    const proc=picked("proc");
+    const msg=`Hi JaneMED, I'd like a consultation.\nName: ${$("#f-name").value.trim()}\nEmail: ${$("#f-email").value.trim()}\nPhone / WhatsApp: ${$("#f-phone").value.trim()||"Not specified"}\nCountry: ${$("#f-country").value}\nProcedure: ${proc}\nPreferred consultation: ${picked("method")}\nTimeframe: ${$("#f-time").value||"Not specified"}\nPrevious surgery: ${picked("prev")}\nMedical conditions: ${$("#f-cond").value.trim()||"Not specified"}\nMessage: ${$("#f-msg").value.trim()||"-"}`;
+    $("#formWrap").innerHTML = fixLinks(`<div class="done"><span class="eyebrow">Almost done</span><h2>Thank you, ${esc(name)}.</h2><p class="muted">Tap a button below to send your enquiry to our patient coordinators on WhatsApp or by email. They reply from 10:00 am to 9:00 pm IST.</p><p class="note"><b>Medical reports or photos?</b> Attach them in WhatsApp or email when you send your enquiry.</p>${copyLine(WA_TXT,"WhatsApp number")}<div class="btn-row"><a class="btn btn-wa" href="${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-ghost" href="mailto:${FORM_EMAIL}?subject=${encodeURIComponent("Consultation enquiry: "+name)}&body=${encodeURIComponent(msg)}">Send by email</a></div></div>`);
     window.scrollTo({top:$("#formWrap").getBoundingClientRect().top+scrollY-100,behavior:"smooth"});
   });
 }
@@ -180,7 +180,7 @@ document.addEventListener("click",e=>{ if(e.target.closest(".ck-open")){ e.preve
     const rows=[["Name",lead.name],["Procedure",lead.proc],["Country",lead.country],["Timeframe",lead.time],["Consultation",lead.method],["Medical conditions",lead.cond||"Not specified"]].map(r=>`<div><b>${r[0]}</b><span>${esc(r[1])}</span></div>`).join("");
     await bot(`Here's your enquiry:<div class="sum">${rows}</div>`,600);
     await bot(`Send it to our coordinators. Tap WhatsApp for the fastest reply.<div class="acts"><a class="wa" href="${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="em" href="mailto:${FORM_EMAIL}?subject=${encodeURIComponent((lead.estimate?"Estimate":"Consultation")+" enquiry: "+lead.name)}&body=${encodeURIComponent(msg)}">Send by email</a></div>`,500);
-    await bot(`Prefer to add medical reports or photos? Use the <a href="#consult">full consultation form →</a>`,300);
+    await bot(`Have medical reports or photos? Attach them in WhatsApp or email when you send your enquiry.`,300);
     chips([["Start again",()=>{ lead={}; menu("What would you like to do?"); }],["Main menu",()=>menu()]]); };
   const procByWord = (k)=>()=>procInfo(k);
   const KEYS=[

@@ -316,7 +316,6 @@ tr:last-child td{border-bottom:0}
 .chips label{border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.92rem;background:var(--bg)}
 .chips input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips input:focus-visible+label{outline:2px solid var(--brand);outline-offset:2px}
-.drop{border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:22px;text-align:center;color:var(--muted);font-size:.9rem;background:var(--soft);cursor:pointer;display:block}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
 .consent input{margin-top:4px;accent-color:var(--brand);width:18px;height:18px;flex-shrink:0}
 .err{color:#B4442B;font-size:.88rem}

@@ -821,7 +821,7 @@ ${pageHero({crumb:crumbs(["Home","home"],"Book a Virtual Consultation"), eyebrow
       <div class="field"><label for="f-cond">Medical conditions (if any)</label><textarea id="f-cond" name="cond" rows="3" placeholder="For example diabetes, high blood pressure, allergies or current medications. Write &quot;None&quot; if there are none."></textarea></div>
     </div>
     <div class="fgroup"><span class="eyebrow">Records (optional)</span>
-      <label class="drop" for="f-files"><span id="fileLabel">Add medical reports or photos. Files are seen only by your coordinator and surgeon.</span></label><input id="f-files" type="file" multiple hidden>
+      <p class="note"><b>Have medical reports or photos?</b> Complete this form first. You can then attach your files in WhatsApp or email when you send your enquiry.</p>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" rows="4" placeholder="Anything you would like the surgeon to know"></textarea></div>
     </div>
     <div class="fgroup"><label class="consent"><input type="checkbox" id="f-consent" required><span>I agree to the <a class="link" href="#privacy">privacy policy</a> and to being contacted about my enquiry.</span></label>
