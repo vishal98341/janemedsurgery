@@ -13,7 +13,7 @@ tags:
   - e Medical Visa India
   - Indian medical visa documents required
   - Medical visa for gender-affirming surgery
-cover: /assets/uploads/indian-e-medical-visa-requirements-guide.png
+cover: /assets/uploads/indian-e-medical-visa-requirements-guide.webp
 cover_alt: Indian e-Medical Visa Requirements
 author: JaneMED Team
 draft: false

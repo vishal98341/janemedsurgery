@@ -19,10 +19,11 @@
 .post-cover img{width:100%;height:100%;object-fit:cover}
 .post-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
 .post-side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.post-body{font-size:1.05rem;line-height:1.75}
-.post-body h2{font-size:clamp(1.5rem,4.2vw,1.95rem);margin-top:22px;color:var(--ink)}
-.post-body h3{margin-top:12px}
-.post-body ul,.post-body ol{padding-left:1.25em;margin:0;display:flex;flex-direction:column;gap:8px}
+.post-body{font-size:1rem;line-height:1.6;gap:14px}
+.post-body h2{font-size:clamp(1.4rem,4.2vw,1.85rem);margin-top:16px;color:var(--ink)}
+.post-body h3{margin-top:6px}
+.post-body ul,.post-body ol{padding-left:1.25em;margin:0;display:flex;flex-direction:column;gap:2px}
+.post-body li>p{margin:0}
 .post-body li::marker{color:var(--accent)}
 .post-body a{color:var(--brand);font-weight:600}
 .post-body strong{color:var(--ink)}
@@ -31,4 +32,5 @@
 .post-body .table-wrap table{min-width:560px}
 .post-body .note{font-size:.92rem;margin-top:12px}
 @media (min-width:640px){ .posts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:768px){ .post-body{font-size:1.04rem;line-height:1.65} }
 @media (min-width:1080px){ .posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px} .post-grid{grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start} .post-side{position:sticky;top:110px} }
