@@ -1,13 +1,14 @@
 ---
-title: "FFS Procedures Explained, with a Recovery Timeline"
-description: "What facial feminisation surgery (FFS) involves, area by area, how procedures are combined, and what recovery usually looks like week by week."
-keyword: "ffs surgery india"
+title: FFS Procedures Explained, with a Recovery Timeline
+description: What facial feminisation surgery (FFS) involves, area by area, how
+  procedures are combined, and what recovery usually looks like week by week.
+keyword: ffs surgery india
 date: 2026-11-20
-category: "Facial feminisation"
-cover: "/assets/ffs-wide.webp"
-cover_alt: "Surgeon marking a patient's face before facial feminisation surgery"
-procedure: "ffs"
-author: "JaneMED Team"
+category: Facial feminisation
+cover: /assets/uploads/indian-e-medical-visa-requirements-guide.webp
+cover_alt: Surgeon marking a patient's face before facial feminisation surgery
+procedure: ffs
+author: JaneMED Team
 reviewer: ""
 draft: false
 ---
