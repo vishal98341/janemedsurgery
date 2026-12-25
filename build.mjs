@@ -26,7 +26,7 @@ const VERCEL_ANALYTICS = env.VERCEL_ANALYTICS === "1";            // turn on aft
 const GA_ID = /^G-[A-Z0-9]+$/i.test(env.GA_MEASUREMENT_ID || "") ? env.GA_MEASUREMENT_ID.toUpperCase() : "G-G3KESCKB4J"; // Google Analytics 4 "Measurement ID" (G-XXXXXXX)
 const CMS_REPO = env.CMS_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "vishal98341/janemedsurgery");
 const CMS_BRANCH = env.CMS_BRANCH || "main";
-const DECAP_VERSION = "3.17.3";
+const DECAP_VERSION = "3.20.0";
 
 /* ---------- Helpers ---------- */
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
