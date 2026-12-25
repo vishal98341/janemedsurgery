@@ -7,7 +7,7 @@ description: Explore facial feminization surgery in India, including FFS
 keyword: Facial Feminization Surgery in India
 date: 2026-12-25
 category: Facial feminisation
-cover: /assets/uploads/facial-feminization-surgery-india-guide.png
+cover: /assets/uploads/facial-feminization-surgery-india-guide-150kb.jpeg
 cover_alt: Facial Feminization Surgery in India
 author: JaneMED Team
 updated: 2026-12-25
