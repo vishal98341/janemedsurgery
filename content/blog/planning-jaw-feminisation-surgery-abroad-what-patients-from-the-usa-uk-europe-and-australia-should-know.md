@@ -244,27 +244,27 @@ These may include:
     International Patient Support from the USA, UK, Europe and Australia
 
 
-    JaneMED Surgical India welcomes international patient enquiries from locations around the world, including:
+JaneMED Surgical India welcomes international patient enquiries from locations around the world, including:
 
 
-    **United States (USA)**
-    New York, Los Angeles, Chicago, Houston, Miami, San Francisco and Washington, DC.
+1. **[United States (USA)](https://www.janemedsurgical.com/international-patients/usa/)**
+   New York, Los Angeles, Chicago, Houston, Miami, San Francisco and Washington, DC.
 
 
-    **United Kingdom (UK)**
-    London, Manchester, Birmingham, Liverpool, Leicester, Leeds, Glasgow and Edinburgh.
+   **[United Kingdom (UK)](https://www.janemedsurgical.com/international-patients/uk/)**
+   London, Manchester, Birmingham, Liverpool, Leicester, Leeds, Glasgow and Edinburgh.
 
 
-    **Europe**
-    Germany, France, Italy, Spain, Switzerland, Belgium, Sweden and the Netherlands.
+   **[Europe](https://www.janemedsurgical.com/international-patients/europe/)**
+   Germany, France, Italy, Spain, Switzerland, Belgium, Sweden and the Netherlands.
 
 
-    **Australia**
-    Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra.
+   **[Australia](https://www.janemedsurgical.com/international-patients/australia/)**
+   Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra.
 
 
-    **Canada and New Zealand**
-    Toronto, Vancouver, Montreal, Calgary, Auckland, Wellington and Christchurch.
+   **[Canada](https://www.janemedsurgical.com/international-patients/canada/) and New Zealand**
+   Toronto, Vancouver, Montreal, Calgary, Auckland, Wellington and Christchurch.
 
 International patients can explore treatment options remotely before arranging their journey to Mumbai, India.
 
