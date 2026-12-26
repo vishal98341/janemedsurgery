@@ -89,7 +89,7 @@ International Patient Assistance
 Medical travel coordinators can help patients organise consultations, hospital documentation, accommodation and postoperative appointments.
 
 Patients should prioritise clinical expertise, safety and continuity of care rather than choosing a surgical destination solely on price.
-How Much Does Jaw Feminisation Surgery Cost in India?
+**How Much Does Jaw Feminisation Surgery Cost in India?**
 The cost of jaw feminisation surgery in India varies depending on the individual treatment plan.
 
 Several factors influence the overall expense:
