@@ -21,7 +21,7 @@ Jaw feminisation surgery is one of the procedures that can form part of Facial F
 For international patients considering jaw feminisation surgery abroad, selecting the right surgical expertise is only one part of the journey. Understanding treatment options, surgical costs, hospital facilities, medical travel requirements and postoperative recovery is equally important.
 
 JaneMED Surgical India, based in Navi Mumbai, Maharashtra, assists international patients with gender-affirming, plastic, cosmetic and dental surgery in India, alongside medical travel and recovery coordination.
-What Is Jaw Feminisation Surgery?
+**What Is Jaw Feminisation Surgery?**
 Jaw feminisation surgery, also known as mandibular contouring, is a surgical procedure that reshapes the lower jaw to achieve a softer or narrower facial contour.
 
 The procedure may address:
@@ -35,22 +35,22 @@ The procedure may address:
   The objective is not to create a standard feminine appearance but to develop a surgical plan according to individual anatomy and personal preferences. 
   Johns Hopkins Medicine
 
-How Does Jaw Feminisation Surgery Work?
+**How Does Jaw Feminisation Surgery Work?**
 Jaw feminisation surgery may involve reshaping selected areas of the mandibular bone. The recommended surgical technique depends on the patient's bone structure and desired facial contours.
-Mandibular Angle Reduction
+**Mandibular Angle Reduction**
 This procedure addresses the prominence of the angles at the back of the lower jaw, modifying the appearance of an angular jawline.
-Jawline Contouring
+**Jawline Contouring**
 Jawline contouring focuses on reshaping the sides of the lower jaw to achieve the desired facial proportions.
-Chin Feminisation
+**Chin Feminisation**
 Also known as genioplasty, chin feminisation may involve adjusting the width, height, shape or projection of the chin.
-Combined Jaw and Chin Surgery
+**Combined Jaw and Chin Surgery**
 Some patients may benefit from combining jaw contouring and chin reshaping to address the lower face as a whole.
 
 Many jaw contouring procedures are performed through incisions inside the mouth, which may minimise visible external scarring. 
-Johns Hopkins Medicine
+
 
 Learn more about Jaw Contouring Surgery in India.
-Who May Be Suitable for Jaw Feminisation Surgery?
+**Who May Be Suitable for Jaw Feminisation Surgery?**
 Jaw feminisation may be considered by transgender women and transfeminine individuals seeking changes to their lower facial appearance as part of their gender-affirming journey.
 
 Before recommending surgery, the treating surgeon may evaluate:
