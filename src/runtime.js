@@ -115,10 +115,10 @@ const getConsent=()=>{ try{ return localStorage.getItem("jm_consent"); }catch(_)
 function cookieBanner(){
   if(!GA_ON || document.querySelector(".ck")) return;
   const ck=document.createElement("div"); ck.className="ck"; ck.setAttribute("role","region"); ck.setAttribute("aria-label","Cookie choices");
-  ck.innerHTML=fixLinks(`<p><strong>Cookies</strong><br>With your permission, we use analytics cookies (Google Analytics) to see how visitors use this website. No advertising cookies. <a class="link" href="#privacy">Privacy policy</a></p><div class="ck-row"><button type="button" class="btn btn-ghost btn-sm" data-ck="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-ck="granted">Accept</button></div>`);
+  ck.innerHTML=fixLinks(`<p><strong>Cookies</strong><br>With your permission, we use analytics cookies (Google Analytics and Microsoft Clarity) to see how visitors use this website. No advertising cookies. <a class="link" href="#privacy">Privacy policy</a></p><div class="ck-row"><button type="button" class="btn btn-ghost btn-sm" data-ck="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-ck="granted">Accept</button></div>`);
   ck.addEventListener("click",e=>{ const b=e.target.closest("[data-ck]"); if(!b) return;
     const v=b.dataset.ck; try{ localStorage.setItem("jm_consent",v); }catch(_){}
-    window.gtag("consent","update",{analytics_storage:v});
+    window.gtag("consent","update",{analytics_storage:v}); if(window.clarity) window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:v});
     ck.remove(); document.dispatchEvent(new Event("jm:consent"));
   });
   document.body.appendChild(ck);

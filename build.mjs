@@ -23,6 +23,7 @@ const verifyCode = v => { v = String(v || "").trim(); const m = v.match(/content
 const GOOGLE_VERIFY = verifyCode(env.GOOGLE_SITE_VERIFICATION || SETTINGS.google_verification);
 const BING_VERIFY = verifyCode(env.BING_SITE_VERIFICATION || SETTINGS.bing_verification);
 const VERCEL_ANALYTICS = env.VERCEL_ANALYTICS === "1";            // turn on after enabling Web Analytics in Vercel
+const CLARITY_ID = /^[a-z0-9]+$/i.test(env.CLARITY_ID || "") ? env.CLARITY_ID : "1008bwhqsxf"; // Microsoft Clarity project ID
 const GA_ID = /^G-[A-Z0-9]+$/i.test(env.GA_MEASUREMENT_ID || "") ? env.GA_MEASUREMENT_ID.toUpperCase() : "G-G3KESCKB4J"; // Google Analytics 4 "Measurement ID" (G-XXXXXXX)
 const CMS_REPO = env.CMS_REPO || (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "vishal98341/janemedsurgery");
 const CMS_BRANCH = env.CMS_BRANCH || "main";
@@ -174,6 +175,8 @@ ${key === "home" ? '<link rel="preload" as="image" href="/assets/hero-ffs.webp">
 <script defer src="/assets/app.js?v=${V}"></script>
 ${VERCEL_ANALYTICS ? '<script defer src="/_vercel/insights/script.js"></script>\n' : ""}${GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var jmc;try{jmc=localStorage.getItem("jm_consent")}catch(e){}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:jmc==="granted"?"granted":"denied"});gtag("js",new Date());gtag("config","${GA_ID}");</script>
+` : ""}${CLARITY_ID ? `<!-- Clarity tracking code for https://www.janemedsurgical.com/ -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");var jmcc;try{jmcc=localStorage.getItem("jm_consent")}catch(e){}clarity("consentv2",{ad_Storage:"denied",analytics_Storage:jmcc==="granted"?"granted":"denied"});</script>
 ` : ""}</head>
 <body data-page="${key}">
 `;
